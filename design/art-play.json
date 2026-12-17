@@ -1,0 +1,713 @@
+{
+  "version": 1,
+  "seed": 1,
+  "firstMove": {
+    "desktop": {
+      "id": "turn-toward-gates",
+      "events": [
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        }
+      ],
+      "expect": {
+        "source": "state",
+        "path": [
+          "dir"
+        ],
+        "equals": "down"
+      }
+    }
+  },
+  "outcomes": {
+    "platform": "desktop",
+    "locale": "zh-CN",
+    "success": {
+      "id": "night-gate-route-win",
+      "events": [
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"left\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"up\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"right\"]"
+        }
+      ],
+      "expect": {
+        "source": "state",
+        "path": [
+          "outcome"
+        ],
+        "equals": "won"
+      }
+    },
+    "failure": {
+      "id": "wall-crash-loss",
+      "events": [
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action=\"down\"]"
+        }
+      ],
+      "expect": {
+        "source": "state",
+        "path": [
+          "outcome"
+        ],
+        "equals": "lost"
+      }
+    }
+  },
+  "motion": {
+    "reject": {
+      "id": "reverse-turn-rejected",
+      "events": [
+        {
+          "kind": "key",
+          "key": "ArrowLeft",
+          "phase": "press"
+        }
+      ],
+      "expect": {
+        "source": "state",
+        "path": [
+          "dir"
+        ],
+        "equals": "right"
+      }
+    }
+  }
+}

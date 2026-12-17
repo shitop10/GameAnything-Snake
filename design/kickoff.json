@@ -1,0 +1,176 @@
+{
+  "question": "已把 Game-Anything 部署到 D:\\Game Anything 并创建 Guided 项目 snake。按 Guided 流程只问这一轮需求（回答字母即可，例如 A A A A；也可以用自己的话补充，或回复「你定」全部采用默认）：\n\n1. 玩法范围与判断：贪吃蛇做到哪一档，玩家做什么判断，是否评估学习效果？\nA （默认） 经典街机贪吃蛇：封闭网格里操控蛇吃食物变长，判断走位与时机，撞墙或咬到自己即结束；只还原规则，不做学习效果评估。\nB 进阶贪吃蛇：经典规则加场内障碍物与随长度递增加速，更考验路线与节奏判断。\nC 东方修仙风贪吃蛇：在贪吃蛇规则上加入修仙设定、山海经灵兽元素与进阶障碍加速。\nA （默认） 走位与时机判断：规划安全路线去吃灵物，避开墙、自身与障碍物。\nB 极限贪心判断：优先抢近处高分灵物，接受更高风险换取更快变长。\nC 路线判断加前后对比：记录每局走位失误原因并对比前后表现。\nA （默认） 只还原规则：不做学习效果评估，只按游戏规则与设定判断表现。\nB 评估学习效果：对比玩家第 1 局与第 5 局表现并出报告。\n\n2. 玩家、设备与交付方式：谁玩、用什么设备、怎么把游戏交到玩家手里？\nA （默认） 单人玩家：面向全班同学与一般玩家，熟悉键盘方向键即可上手。\nB 双人同桌轮流挑战：两人轮流用同一台电脑比最高分。\nC 低龄向：面向小学生，规则与文字更简单。\nA （默认） 桌面电脑浏览器：键盘方向键或 WASD 操控，鼠标点击按钮。\nB 手机浏览器：触屏滑动操控。\nC 平板浏览器：触屏点按方向键操控。\nA （默认） 自己试玩：本机链接直接打开，自己先玩。\nB 全班离线文件：导出单个可离线打开的 HTML 文件发给全班，桌面浏览器（最低 Chrome/Edge 90）双击即玩，不依赖网络。\nC 学生可访问链接：发一个学校网络能打开的链接给学生，桌面与手机浏览器均可。\n\n3. 单局时长与体量：\nA （默认） 小体量完整游戏，一局约 2–4 分钟。\nB 轻快休闲，一局约 1 分钟。\nC 更长挑战，一局约 5–8 分钟，带难度递进与最高分记录。\n\n4. 画风（本机可用：Canvas 代码绘制 / CC0 开放素材 / 程序化音频）：\nA （默认） 霓虹复古街机风：深色背景、发光网格与矢量蛇身，Canvas 代码绘制加 Web Audio 合成音效。\nB 明亮卡通贴纸风：圆润角色与道具，配色明快。\nC 极简终端像素风：单色终端屏幕加像素网格，复古掌机质感。\n也可以用你自己的参考图（请说明构图、轮廓、材质、配色）。\n\n默认：范围只做封闭网格上的单条贪吃蛇吃食物变长，不含多人/联机/关卡编辑/皮肤商店，无其他排除类型。\n默认：简体中文优先并完整提供英文，可用 ?lang=zh-CN / ?lang=en 切换。\n默认：音效与音乐用 Web Audio 合成、可一键静音；含暂停、重开、静音。\n默认：我制作可玩版本，独立评审试玩，由你验收拍板。\n默认：无头智能体能力——反复对局中学会选更安全更短的觅食路线，减少撞墙/撞自己，用留出种子上的平均得分与存活步数衡量。\n默认：验收检查要求胜局操作次数中位数至少 20。",
+  "answer": "做一个东方修仙风的贪吃蛇，要有进阶障碍加速\nB 全班离线文件\nC 5–8 分钟\n东方玄幻修仙风格，蛇用山海经的元素",
+  "chosen": {
+    "domainObject": "东方修仙风贪吃蛇：封闭网格上的灵蛇吞食灵物变长，带场内障碍物与逐级加速，蛇身取材《山海经》异兽元素",
+    "focus": "在障碍物与逐级加速下判断走位路线与转向时机，安全吞食灵物变长、冲击更高境界（分数）",
+    "learningEvidence": "rules-only",
+    "audience": "单人玩家：面向全班同学与一般玩家",
+    "primaryDevice": "desktop",
+    "deliveryMode": "offline-file",
+    "deliveryTarget": {
+      "devices": ["desktop"],
+      "network": "不依赖网络：单个离线 HTML 文件本地双击打开即可游玩",
+      "browserFloor": "Chrome/Edge 90"
+    },
+    "length": "一局约 5–8 分钟，带难度递进与最高分记录",
+    "look": "东方玄幻修仙风格：水墨仙山与符箓阵纹界面，灵蛇取材《山海经》异兽元素（如烛龙、滕蛇、相柳、九尾狐），Canvas 程序化绘制加 Web Audio 合成国风音效",
+    "musts": [
+      "要有进阶障碍加速",
+      "做一个东方修仙风的贪吃蛇",
+      "东方玄幻修仙风格",
+      "蛇用山海经的元素",
+      "全班离线文件（单个可离线打开的 HTML）",
+      "一局约 5–8 分钟，带难度递进与最高分记录"
+    ]
+  },
+  "assumed": ["learningEvidence", "audience", "primaryDevice"],
+  "optionMap": [
+    {
+      "field": "domainObject",
+      "label": "A",
+      "value": "经典街机贪吃蛇：封闭网格吃食物变长",
+      "rendered": "A （默认） 经典街机贪吃蛇：封闭网格里操控蛇吃食物变长，判断走位与时机，撞墙或咬到自己即结束；只还原规则，不做学习效果评估。",
+      "recommended": true
+    },
+    {
+      "field": "domainObject",
+      "label": "B",
+      "value": "进阶贪吃蛇：场内障碍物与随长度递增加速",
+      "rendered": "B 进阶贪吃蛇：经典规则加场内障碍物与随长度递增加速，更考验路线与节奏判断。"
+    },
+    {
+      "field": "domainObject",
+      "label": "C",
+      "value": "东方修仙风贪吃蛇：修仙设定、山海经灵兽元素与进阶障碍加速",
+      "rendered": "C 东方修仙风贪吃蛇：在贪吃蛇规则上加入修仙设定、山海经灵兽元素与进阶障碍加速。"
+    },
+    {
+      "field": "focus",
+      "label": "A",
+      "value": "走位与时机判断：规划安全路线去吃灵物",
+      "rendered": "A （默认） 走位与时机判断：规划安全路线去吃灵物，避开墙、自身与障碍物。",
+      "recommended": true
+    },
+    {
+      "field": "focus",
+      "label": "B",
+      "value": "极限贪心判断：优先抢近处高分灵物",
+      "rendered": "B 极限贪心判断：优先抢近处高分灵物，接受更高风险换取更快变长。"
+    },
+    {
+      "field": "focus",
+      "label": "C",
+      "value": "路线判断加前后对比：记录每局走位失误原因",
+      "rendered": "C 路线判断加前后对比：记录每局走位失误原因并对比前后表现。"
+    },
+    {
+      "field": "learningEvidence",
+      "label": "A",
+      "value": "rules-only",
+      "rendered": "A （默认） 只还原规则：不做学习效果评估，只按游戏规则与设定判断表现。",
+      "recommended": true
+    },
+    {
+      "field": "learningEvidence",
+      "label": "B",
+      "value": "assess-learning",
+      "rendered": "B 评估学习效果：对比玩家第 1 局与第 5 局表现并出报告。"
+    },
+    {
+      "field": "audience",
+      "label": "A",
+      "value": "单人玩家：面向全班同学与一般玩家",
+      "rendered": "A （默认） 单人玩家：面向全班同学与一般玩家，熟悉键盘方向键即可上手。",
+      "recommended": true
+    },
+    {
+      "field": "audience",
+      "label": "B",
+      "value": "双人同桌轮流挑战：两人轮流比最高分",
+      "rendered": "B 双人同桌轮流挑战：两人轮流用同一台电脑比最高分。"
+    },
+    {
+      "field": "audience",
+      "label": "C",
+      "value": "低龄向：面向小学生",
+      "rendered": "C 低龄向：面向小学生，规则与文字更简单。"
+    },
+    {
+      "field": "primaryDevice",
+      "label": "A",
+      "value": "desktop",
+      "rendered": "A （默认） 桌面电脑浏览器：键盘方向键或 WASD 操控，鼠标点击按钮。",
+      "recommended": true
+    },
+    {
+      "field": "primaryDevice",
+      "label": "B",
+      "value": "phone",
+      "rendered": "B 手机浏览器：触屏滑动操控。"
+    },
+    {
+      "field": "primaryDevice",
+      "label": "C",
+      "value": "tablet",
+      "rendered": "C 平板浏览器：触屏点按方向键操控。"
+    },
+    {
+      "field": "deliveryMode",
+      "label": "A",
+      "value": "self",
+      "rendered": "A （默认） 自己试玩：本机链接直接打开，自己先玩。",
+      "recommended": true
+    },
+    {
+      "field": "deliveryMode",
+      "label": "B",
+      "value": "offline-file",
+      "rendered": "B 全班离线文件：导出单个可离线打开的 HTML 文件发给全班，桌面浏览器（最低 Chrome/Edge 90）双击即玩，不依赖网络。"
+    },
+    {
+      "field": "deliveryMode",
+      "label": "C",
+      "value": "classroom-link",
+      "rendered": "C 学生可访问链接：发一个学校网络能打开的链接给学生，桌面与手机浏览器均可。"
+    },
+    {
+      "field": "length",
+      "label": "A",
+      "value": "一局约 2–4 分钟",
+      "rendered": "A （默认） 小体量完整游戏，一局约 2–4 分钟。",
+      "recommended": true
+    },
+    {
+      "field": "length",
+      "label": "B",
+      "value": "一局约 1 分钟",
+      "rendered": "B 轻快休闲，一局约 1 分钟。"
+    },
+    {
+      "field": "length",
+      "label": "C",
+      "value": "一局约 5–8 分钟，带难度递进与最高分记录",
+      "rendered": "C 更长挑战，一局约 5–8 分钟，带难度递进与最高分记录。"
+    },
+    {
+      "field": "look",
+      "label": "A",
+      "value": "霓虹复古街机风（Canvas 绘制 + Web Audio 合成）",
+      "rendered": "A （默认） 霓虹复古街机风：深色背景、发光网格与矢量蛇身，Canvas 代码绘制加 Web Audio 合成音效。",
+      "recommended": true
+    },
+    {
+      "field": "look",
+      "label": "B",
+      "value": "明亮卡通贴纸风",
+      "rendered": "B 明亮卡通贴纸风：圆润角色与道具，配色明快。"
+    },
+    {
+      "field": "look",
+      "label": "C",
+      "value": "极简终端像素风",
+      "rendered": "C 极简终端像素风：单色终端屏幕加像素网格，复古掌机质感。"
+    }
+  ]
+}

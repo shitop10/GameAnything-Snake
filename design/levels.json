@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "beats": [
+    {
+      "id": "qi",
+      "kind": "teach",
+      "intendedDifficulty": 1,
+      "rules": [
+        "K1",
+        "K2"
+      ],
+      "newConcepts": [
+        "读两颗灵珠的时辰",
+        "走虚化的门"
+      ],
+      "goal": "练气阶段（开局 1 步内）：只有两对门阵，看灵珠与门学会昼夜翻转。"
+    },
+    {
+      "id": "foundation",
+      "kind": "practise",
+      "intendedDifficulty": 2,
+      "rules": [
+        "K1",
+        "K2"
+      ],
+      "newConcepts": [
+        "持续前进避壁"
+      ],
+      "goal": "筑基阶段（行至 2–7 步）：墙段未满，熟悉转向与灵珠切换。"
+    },
+    {
+      "id": "core",
+      "kind": "practise",
+      "intendedDifficulty": 3,
+      "rules": [
+        "K1",
+        "K2"
+      ],
+      "newConcepts": [
+        "四对门阵",
+        "速度提升"
+      ],
+      "goal": "金丹阶段（行至 8–24 步）：第一列门墙合拢，进入相位控门。"
+    },
+    {
+      "id": "nascent",
+      "kind": "test",
+      "intendedDifficulty": 4,
+      "rules": [
+        "K1",
+        "K2"
+      ],
+      "newConcepts": [
+        "五对门阵"
+      ],
+      "goal": "元婴阶段（行至 25–59 步）：第二列门墙显现，长蛇要算清路线。"
+    },
+    {
+      "id": "spirit",
+      "kind": "test",
+      "intendedDifficulty": 5,
+      "rules": [
+        "K1",
+        "K2"
+      ],
+      "newConcepts": [
+        "六对门阵",
+        "化神飞升"
+      ],
+      "goal": "化神阶段（行至 60 步以后）：双墙全开，吞满 18 颗灵气即飞升。"
+    }
+  ]
+}

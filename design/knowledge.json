@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "goal": "根据烛阴「视为昼，瞑为夜」的规则，判断先吞昼灵还是夜灵，选择被虚化的障门穿过。",
+  "player": "第一次玩贪吃蛇与东方修仙题材的桌面浏览器玩家。",
+  "rules": [
+    {
+      "id": "K1",
+      "kind": "skill",
+      "role": "deciding",
+      "statement": "烛阴睁眼为昼、闭眼为夜：白昼时阳障实心挡路、阴障虚化可穿；入夜后阴障实心挡路、阳障虚化可穿。",
+      "sourceId": "shanhaijing-haiwai-beijing",
+      "section": "《山海經·海外北經》鍾山之神燭陰條（維基文庫 oldid=442531）",
+      "boundary": "fictionalised",
+      "boundaryNote": "原文只记「視為晝，瞑為夜」的昼夜关系；阳障、阴障、门格通断与灵珠是游戏虚构的设定，借用了睁眼入昼、闭眼入夜的关系。",
+      "misconception": "把入夜当成只是画面变暗、障碍照旧，于是按白昼的旧路撞上刚实化的阴障。",
+      "misconceptionSource": "hypothesised",
+      "dependsOn": [],
+      "mechanic": "吃到昼灵睁眼入昼：阳障为实体阻挡、阴障虚化可通过；吃到夜灵闭眼入夜：阴障为实体阻挡、阳障虚化可通过。撞上当前时辰为实体的障碍即结束并写明原因。",
+      "verification": "白昼时朝阳障前进应结束并记录 cause=yang；入夜后穿过同一阳障格应通过（K1:follow）。入夜时朝阴障前进应结束 cause=yin；白昼穿过同一阴障格应通过。"
+    },
+    {
+      "id": "K2",
+      "kind": "fact",
+      "statement": "撞上外圈阵壁、当前时辰实化的障门或自身蛇身，本局结束。",
+      "sourceId": "zhulong-game-rules",
+      "section": "《烛阴·昼夜行》规则书 v0.1.0 · 失误与结算",
+      "boundary": "fictionalised",
+      "boundaryNote": "游戏规则书自定的失误条件，不取自《山海经》原文。",
+      "misconception": "以为可以穿过阵壁、穿过当前实化的障门或撞进自己身体而不会结束。",
+      "misconceptionSource": "hypothesised",
+      "dependsOn": [],
+      "mechanic": "移动前检查蛇头下一格：越界为阵壁，当前时辰对应的障门为实体，蛇身（未同时移走的尾格除外）为自身；任一命中即判负并写明 cause。",
+      "verification": "撞壁结束 cause=wall；白昼朝阳障结束 cause=yang；入夜朝阴障结束 cause=yin；咬到自身结束 cause=self。",
+      "role": "background"
+    }
+  ],
+  "ruleCases": [
+    {
+      "id": "k1-night-yang-gate",
+      "ruleId": "K1",
+      "boundary": "入夜后阳障虚化可穿、白昼仍为实体（《山海经·海外北经》视为昼瞑为夜的游戏化借用）。",
+      "seed": 1,
+      "prefix": [],
+      "actions": [
+        "right",
+        "right",
+        "right",
+        "up",
+        "right",
+        "right",
+        "right",
+        "right",
+        "right",
+        "right",
+        "right",
+        "right",
+        "right",
+        "up",
+        "left",
+        "left",
+        "left",
+        "down",
+        "left",
+        "left",
+        "left",
+        "left",
+        "left",
+        "left",
+        "left"
+      ],
+      "control": [
+        "up",
+        "up",
+        "up"
+      ],
+      "observe": {
+        "path": [
+          "cause"
+        ],
+        "expected": null,
+        "counterfactual": "yang"
+      },
+      "goal": {
+        "path": [
+          "gatesPassed"
+        ],
+        "equals": 2,
+        "accepted": true
+      },
+      "flip": {
+        "key": "nightOpensYang",
+        "value": 0
+      }
+    }
+  ]
+}

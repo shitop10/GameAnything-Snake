@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "title": "Zhulong: Day-Night Run",
+  "concept": "zhulong-daynight",
+  "engine": "plain",
+  "look": {
+    "medium": "在 Canvas 上程序化绘制的数字绢本水墨：宣纸纤维的细颗粒底、矿物颜料平涂叠染、朱砂与鎏金描出的符箓线条，边缘带飞白和墨色晕开的毛边。",
+    "camera": "固定俯视的 2.5D 斜视盘面：镜头正对 19×13 的符阵盘，略低的地平线让远处云海与钟山山影露出上缘，蛇身与符块保持同一格尺度。",
+    "light": "白昼以左上方斜照的暖金日光为主光，入夜后切换为右上方冷月白顶光，整盘符阵随之由金赤转月白。",
+    "palette": {
+      "ink-night": "#1b1726",
+      "cinnabar": "#c8402e",
+      "gamboge-gold": "#e0a437",
+      "moon-white": "#e8edf5",
+      "azurite": "#2e6f8e",
+      "jade": "#4f8a7b",
+      "ochre": "#8a4b32",
+      "mist-purple": "#5b4477"
+    }
+  },
+  "tier": "T1",
+  "route": "code",
+  "assets": [
+    {
+      "id": "keyart",
+      "kind": "image",
+      "brief": "盘面一半金赤一半月白，两扇门一实一虚，蛇头正压在一扇半透明门上，两颗带日纹与月纹的灵珠悬在前方岔口。 · 盘面岔口并排悬着的昼灵（日纹金珠）与夜灵（月纹银珠） · 先吃昼灵让阳障继续实化，还是先吃夜灵让阴障实化、阳门虚化",
+      "provider": "engine",
+      "paid": false,
+      "how": "Draw layered shapes with the approved palette in the game and capture a clean frame.",
+      "fallback": "Draw layered shapes with the approved palette in the game and capture a clean frame.",
+      "bind": "Style anchor. Match the opening camera, light and silhouette.",
+      "dependsOn": []
+    },
+    {
+      "id": "backdrop",
+      "kind": "image",
+      "brief": "盘面一半金赤一半月白，两扇门一实一虚，蛇头正压在一扇半透明门上，两颗带日纹与月纹的灵珠悬在前方岔口。 · 固定俯视的 2.5D 斜视盘面：镜头正对 19×13 的符阵盘，略低的地平线让远处云海与钟山山影露出上缘，蛇身与符块保持同一格尺度。",
+      "provider": "engine",
+      "paid": false,
+      "how": "Draw layered shapes with the approved palette in the game and capture a clean frame.",
+      "fallback": "Draw layered shapes with the approved palette in the game and capture a clean frame.",
+      "bind": "Behind the play layer. Leave the first choice unobstructed.",
+      "dependsOn": [
+        "keyart"
+      ]
+    },
+    {
+      "id": "focus",
+      "kind": "image",
+      "brief": "盘面岔口并排悬着的昼灵（日纹金珠）与夜灵（月纹银珠） · 两颗灵珠各自带着日纹与月纹，地上的阳障与阴障分别画成实心符块或半透波纹",
+      "provider": "engine",
+      "paid": false,
+      "how": "Draw layered shapes with the approved palette in the game and capture a clean frame.",
+      "fallback": "Draw layered shapes with the approved palette in the game and capture a clean frame.",
+      "bind": "The first selectable object. Match its visible boundary to its hit target.",
+      "dependsOn": [
+        "keyart"
+      ]
+    },
+    {
+      "id": "move-1",
+      "kind": "animation",
+      "brief": "抢近处的昼灵，留在白昼 · 阳障仍是实体挡路，蛇只能立刻掉头绕路，而且变长的蛇身会把回旋空间堵住",
+      "provider": "engine",
+      "paid": false,
+      "how": "Animate the live object through anticipation, contact and recovery. Provide an instant reduced-motion state.",
+      "fallback": "Animate the live object through anticipation, contact and recovery. Provide an instant reduced-motion state.",
+      "bind": "Play on the matching input and show its consequence on the target.",
+      "dependsOn": [
+        "focus"
+      ]
+    },
+    {
+      "id": "move-2",
+      "kind": "animation",
+      "brief": "绕远先吃夜灵，闭眼入夜 · 阳障虚化成波纹，蛇可以直穿阳门抄近路，还抢到下一颗昼灵的先手",
+      "provider": "engine",
+      "paid": false,
+      "how": "Animate the live object through anticipation, contact and recovery. Provide an instant reduced-motion state.",
+      "fallback": "Animate the live object through anticipation, contact and recovery. Provide an instant reduced-motion state.",
+      "bind": "Play on the matching input and show its consequence on the target.",
+      "dependsOn": [
+        "focus"
+      ]
+    },
+    {
+      "id": "contact-sound",
+      "kind": "sound",
+      "brief": "盘面岔口并排悬着的昼灵（日纹金珠）与夜灵（月纹银珠） · 先吃昼灵让阳障继续实化，还是先吃夜灵让阴障实化、阳门虚化",
+      "provider": "openverse",
+      "paid": false,
+      "how": "ga art search <dir> \"<subject>\" --kind sound, then ga art use <dir> <id> with attribution.",
+      "fallback": "Synthesize a short cue with ga-audio after user input and pair it with a visible change.",
+      "bind": "Trigger at contact, never on hover. Keep the visual cue when muted.",
+      "dependsOn": [
+        "focus"
+      ]
+    },
+    {
+      "id": "score",
+      "kind": "music",
+      "brief": "盘面一半金赤一半月白，两扇门一实一虚，蛇头正压在一扇半透明门上，两颗带日纹与月纹的灵珠悬在前方岔口。 · 蛇头贴着实心阳障急转，吞下夜灵的一瞬间满盘金赤褪成月白、阳障融成波纹，灵蛇笔直穿过阳门并在身后连吃三颗灵珠加速。",
+      "provider": "openverse",
+      "paid": false,
+      "how": "ga art search <dir> \"<subject>\" --kind music, then ga art use <dir> <id> with attribution.",
+      "fallback": "Use the ga-audio score kit with tension and rest variations of one motif.",
+      "bind": "Transition from pressure to payoff on game state.",
+      "dependsOn": [
+        "contact-sound"
+      ]
+    }
+  ],
+  "options": {
+    "image": [
+      {
+        "provider": "engine",
+        "paid": false,
+        "how": "Draw layered shapes with the approved palette in the game and capture a clean frame."
+      },
+      {
+        "provider": "family",
+        "paid": false,
+        "how": "Inspect ga art family <dir> --list and import matching groups from one family."
+      },
+      {
+        "provider": "openverse",
+        "paid": false,
+        "how": "ga art search <dir> \"<subject>\" --kind image, then ga art use <dir> <id> with attribution."
+      }
+    ],
+    "animation": [
+      {
+        "provider": "engine",
+        "paid": false,
+        "how": "Animate the live object through anticipation, contact and recovery. Provide an instant reduced-motion state."
+      }
+    ],
+    "sound": [
+      {
+        "provider": "openverse",
+        "paid": false,
+        "how": "ga art search <dir> \"<subject>\" --kind sound, then ga art use <dir> <id> with attribution."
+      },
+      {
+        "provider": "engine",
+        "paid": false,
+        "how": "Synthesize a short cue with ga-audio after user input and pair it with a visible change."
+      }
+    ],
+    "music": [
+      {
+        "provider": "openverse",
+        "paid": false,
+        "how": "ga art search <dir> \"<subject>\" --kind music, then ga art use <dir> <id> with attribution."
+      },
+      {
+        "provider": "engine",
+        "paid": false,
+        "how": "Use the ga-audio score kit with tension and rest variations of one motif."
+      }
+    ]
+  },
+  "review": [
+    "Check ga art studio --json for matching local objects, actions, effects, sounds and camera moves. Use data-ga-studio slots or list selected IDs in plan.studio, then ga art assemble <dir>.",
+    "Check source licences and costs before production. Only use paid alternatives with approval. Import generated key art before generated models, video or audio.",
+    "Record credits and live bindings in game/assets/manifest.json. Bundle runtime assets locally and test without a network.",
+    "Run ga shots <dir> --art. Compare the first input and both outcomes to the anchor at target size. Repair the failing asset and recapture."
+  ]
+}

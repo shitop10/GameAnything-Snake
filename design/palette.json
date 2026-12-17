@@ -1,0 +1,32 @@
+{
+  "palette": {
+    "ink-night": "#1b1726",
+    "cinnabar": "#c8402e",
+    "gamboge-gold": "#e0a437",
+    "moon-white": "#e8edf5",
+    "azurite": "#2e6f8e",
+    "jade": "#4f8a7b",
+    "ochre": "#8a4b32",
+    "mist-purple": "#5b4477"
+  },
+  "properties": {
+    "--font-title": "clamp(20px, 2.4vw, 30px)",
+    "--font-sub": "18px",
+    "--font-hud": "18px",
+    "--font-small": "18px",
+    "--font-big": "clamp(28px, 4vw, 46px)",
+    "--font-family": "\"Noto Serif SC\", \"Songti SC\", \"SimSun\", serif",
+    "--space-xs": "4px",
+    "--space-sm": "8px",
+    "--space-md": "12px",
+    "--space-lg": "16px",
+    "--radius-sm": "6px",
+    "--radius-md": "12px",
+    "--radius-lg": "18px",
+    "--border-thin": "1px",
+    "--border-thick": "2px",
+    "--leading-tight": "1.2",
+    "--leading-body": "1.5",
+    "--weight-bold": "700"
+  }
+}

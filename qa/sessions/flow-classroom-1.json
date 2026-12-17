@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "mode": "offline-file",
+  "buildDigest": "sha256:1ea1240837c1b9258a46e4cb4e54b584b4ab63b97e5a93b594ed8df6350f73f2",
+  "runtimeSha256": "b19a4205c72f9566cffcfd12c243ceafaf9b588bd04f00b0518affea63de677a",
+  "targetSha256": "f62cb7b0fafd49771954b4d0ba5db36978745a395724ddf0c9df9e4e7e9fd008",
+  "routeSha256": "5ea12bdabe760ed3b39d370119a6bc5b476151eea0f268e9af3de7d141b81807",
+  "format": "html",
+  "candidate": "classroom-eaGJjk",
+  "receiptSha256": "732e03c1f0e0a8c2700350aba2291cf3ef8b25ee225b87588c995872fa269de8",
+  "checkedAt": "2026-12-17T07:25:49.767Z"
+}

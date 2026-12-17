@@ -1,0 +1,12 @@
+# Game-Anything QA evidence (large, local only)
+qa/shots/
+qa/subsets/
+production/evidence/
+
+# classroom trial screenshots (keep student.html and receipt)
+qa/sessions/classroom-*/*.png
+
+# tool scratch
+.ga-tmp/
+node_modules/
+*.lock

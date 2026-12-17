@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "artReview": {
+    "anchor": "gen/keyart.png",
+    "bindings": []
+  },
+  "assets": [
+    {
+      "path": "gen/keyart.png",
+      "kind": "background",
+      "anchor": true,
+      "size": {
+        "w": 1600,
+        "h": 900
+      },
+      "source": {
+        "kind": "code",
+        "license": "own",
+        "note": "由项目自身的 Canvas 绘制脚本按 design/art-bible.json 的调色与光照生成的主视觉静帧（原创代码美术）。"
+      }
+    }
+  ]
+}

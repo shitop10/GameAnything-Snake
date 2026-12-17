@@ -1,0 +1,400 @@
+{
+  "id": "snake",
+  "title": "Zhulong: Day-Night Run",
+  "titleZh": "烛阴·昼夜行",
+  "subtitle": "钟山符阵 · 视为昼，瞑为夜",
+  "tagline": "东方玄幻修仙风贪吃蛇：吞昼灵睁眼入昼、吞夜灵闭眼入夜，翻转眼障门阵，一路突破化神。",
+  "domain": "经典贪吃蛇规则与《山海经·海外北经》烛阴昼夜记载结合的东方修仙街机",
+  "knowledgeGoal": "根据昼夜翻转判断先吞昼灵还是夜灵、走哪扇虚化的门。",
+  "genre": "grid arcade snake",
+  "minutes": 5,
+  "version": "0.1.0",
+  "entry": "game/index.html",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "platforms": [
+    "desktop"
+  ],
+  "presentation": "dom",
+  "life": {
+    "cast": "solo",
+    "dialogue": "none",
+    "depth": "flat"
+  },
+  "ux": {
+    "consequences": "reaction",
+    "numericMeters": false,
+    "turnLimits": false,
+    "loss": "event"
+  },
+  "audio": {
+    "mode": "on-start",
+    "music": false,
+    "line": "code"
+  },
+  "style": {
+    "source": "project",
+    "artBible": "design/art.md",
+    "palette": "design/palette.json",
+    "fonts": []
+  },
+  "look": {
+    "dimension": "2d",
+    "style": "ink-wash",
+    "stylisation": "数字绢本水墨与朱砂鎏金符箓的东方玄幻修仙盘面",
+    "palette": [
+      "#1b1726",
+      "#c8402e",
+      "#e0a437",
+      "#e8edf5",
+      "#2e6f8e",
+      "#4f8a7b",
+      "#8a4b32",
+      "#5b4477"
+    ],
+    "camera": "固定俯视 2.5D 斜视 19×13 符阵盘",
+    "conceit": "钟山符阵盘上的烛阴灵蛇"
+  },
+  "playtest": {
+    "episodes": 12,
+    "randomEpisodes": 40,
+    "idleEpisodes": 6,
+    "maxSteps": 900,
+    "minWinSteps": 20,
+    "rollouts": 4,
+    "rolloutDepth": 24
+  },
+  "i18n": {
+    "locales": [
+      "zh-CN",
+      "en"
+    ],
+    "default": "zh-CN",
+    "dir": "game/i18n"
+  },
+  "baselines": {
+    "informed": "agents/informed.mjs"
+  },
+  "onboarding": {
+    "firstAction": "up"
+  },
+  "firstlook": {
+    "en": {
+      "about": "A serpent spirit on the Zhongshan rune board: orbs flip day and night, and the two kinds of gate blocks turn solid or misty.",
+      "goal": "Eat 48 spirit orbs to reach Spirit Transformation; a day orb opens day, a night orb opens night.",
+      "firstAction": "Click Up or press ArrowUp to steer toward the orbs and watch the gates.",
+      "confirmed": "The serpent moved and the hour chip and gates answered.",
+      "nextAction": "Choose the orb whose hour opens the gate ahead of you."
+    },
+    "zh-CN": {
+      "about": "钟山符阵盘上的烛阴灵蛇：吃昼灵睁眼入昼，吃夜灵闭眼入夜，阳障与阴障随昼夜实虚翻转。",
+      "goal": "吞满 48 颗灵气登临化神：吞昼灵入昼，吞夜灵入夜。",
+      "firstAction": "点击「向上」或按方向键上转向灵珠，观察两扇门的变化。",
+      "confirmed": "灵蛇已移动，时辰与门格随之响应。",
+      "nextAction": "选择能让眼前那扇门虚化的灵珠。"
+    }
+  },
+  "anim": {
+    "cases": [
+      {
+        "id": "opening-up",
+        "seed": 1,
+        "prefix": [],
+        "action": "up"
+      },
+      {
+        "id": "opening-down",
+        "seed": 1,
+        "prefix": [],
+        "action": "down"
+      },
+      {
+        "id": "opening-right",
+        "seed": 1,
+        "prefix": [],
+        "action": "right",
+        "target": {
+          "selector": "#stage"
+        },
+        "nextAction": "up"
+      }
+    ]
+  },
+  "art": {
+    "line": "code",
+    "staging": {
+      "cases": [
+        {
+          "id": "first-turn",
+          "actor": "zhulong",
+          "seed": 1,
+          "prefix": [],
+          "action": "up"
+        }
+      ]
+    }
+  },
+  "env": {
+    "version": 1,
+    "observationSpace": {
+      "type": "object",
+      "required": [
+        "w",
+        "h",
+        "dir",
+        "phase",
+        "realm",
+        "foodsEaten",
+        "target",
+        "score",
+        "snake",
+        "foods",
+        "obstacles",
+        "front",
+        "left",
+        "right",
+        "dayDir",
+        "nightDir"
+      ],
+      "properties": {
+        "w": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "h": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "dir": {
+          "enum": [
+            "up",
+            "down",
+            "left",
+            "right"
+          ]
+        },
+        "phase": {
+          "enum": [
+            "day",
+            "night"
+          ]
+        },
+        "realm": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "foodsEaten": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "target": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "snake": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 260,
+          "items": {
+            "type": "object",
+            "required": [
+              "x",
+              "y"
+            ],
+            "properties": {
+              "x": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 18
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 12
+              }
+            }
+          }
+        },
+        "foods": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "kind",
+              "x",
+              "y"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "day",
+                  "night"
+                ]
+              },
+              "x": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 18
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 12
+              }
+            }
+          }
+        },
+        "obstacles": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 32,
+          "items": {
+            "type": "object",
+            "required": [
+              "x",
+              "y",
+              "kind"
+            ],
+            "properties": {
+              "x": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 18
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 12
+              },
+              "kind": {
+                "enum": [
+                  "yang",
+                  "yin"
+                ]
+              }
+            }
+          }
+        },
+        "front": {
+          "enum": [
+            "clear",
+            "wall",
+            "solid",
+            "open",
+            "day-food",
+            "night-food",
+            "body"
+          ]
+        },
+        "left": {
+          "enum": [
+            "clear",
+            "wall",
+            "solid",
+            "open",
+            "day-food",
+            "night-food",
+            "body"
+          ]
+        },
+        "right": {
+          "enum": [
+            "clear",
+            "wall",
+            "solid",
+            "open",
+            "day-food",
+            "night-food",
+            "body"
+          ]
+        },
+        "dayDir": {
+          "enum": [
+            "up",
+            "down",
+            "left",
+            "right",
+            "here",
+            "none"
+          ]
+        },
+        "nightDir": {
+          "enum": [
+            "up",
+            "down",
+            "left",
+            "right",
+            "here",
+            "none"
+          ]
+        }
+      }
+    },
+    "actionSpace": {
+      "up": {},
+      "down": {},
+      "left": {},
+      "right": {},
+      "tick": {}
+    },
+    "tasks": {
+      "splits": {
+        "train": {
+          "from": 100000,
+          "to": 199999
+        },
+        "heldout": {
+          "from": 400000,
+          "to": 499999
+        },
+        "showcase": {
+          "from": 600000,
+          "to": 699999
+        }
+      },
+      "difficulties": [
+        1,
+        2,
+        3
+      ],
+      "defaultDifficulty": 1
+    },
+    "capabilities": [
+      {
+        "id": "daynight-route-choice",
+        "description": "Choose which spirit orb to eat next and which gate to cross so the hour flip opens the needed route.",
+        "eval": {
+          "split": "heldout",
+          "difficulties": [
+            1,
+            2,
+            3
+          ],
+          "metrics": [
+            "success",
+            "score"
+          ]
+        },
+        "leakCheck": "Vary future orb spawn positions through the kernel RNG while keeping the current visible board fixed."
+      }
+    ]
+  },
+  "claims": {
+    "knowledge": true,
+    "agents": false
+  }
+}

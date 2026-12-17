@@ -1,0 +1,93 @@
+{
+  "version": 7,
+  "creationMode": "guided",
+  "request": "我想要使用 Guided 做一个贪吃蛇游戏。",
+  "lang": "zh-CN",
+  "created": "2026-12-17T06:04:35.384Z",
+  "timeline": [
+    {
+      "round": 1,
+      "stage": "ask",
+      "reason": "design/kickoff.json is missing: send the person the one kickoff message and record their reply",
+      "at": "2026-12-17T06:04:35.392Z",
+      "elapsedMs": 8
+    },
+    {
+      "round": 1,
+      "stage": "concept",
+      "reason": "design/concept.md is missing",
+      "at": "2026-12-17T06:09:06.457Z",
+      "elapsedMs": 271065
+    },
+    {
+      "round": 1,
+      "stage": "pick",
+      "reason": "design/concept-pick.json is missing: show the person the passing concept cards and record their choice",
+      "at": "2026-12-17T06:13:08.160Z",
+      "elapsedMs": 241703
+    },
+    {
+      "round": 1,
+      "stage": "art",
+      "reason": "write design/animation.md with the decision, mistake and ending rows (see ga-animation)",
+      "at": "2026-12-17T06:14:20.687Z",
+      "elapsedMs": 72527
+    },
+    {
+      "round": 1,
+      "stage": "template",
+      "reason": "the playable starter is missing: add the template or engine starter with ga init --adopt (writing an entry path alone is insufficient)",
+      "at": "2026-12-17T06:14:55.216Z",
+      "elapsedMs": 34529
+    },
+    {
+      "round": 1,
+      "stage": "style",
+      "reason": "the person has not reviewed the style yet: run ga shots <dir> --art, then open ga checkpoint <dir> style --still <key art> and record their verdict",
+      "at": "2026-12-17T06:15:05.514Z",
+      "elapsedMs": 10298
+    },
+    {
+      "round": 1,
+      "stage": "slice",
+      "reason": "design/slice-scores.json is missing: score the rubric again on the build",
+      "at": "2026-12-17T07:08:27.995Z",
+      "elapsedMs": 3202481
+    },
+    {
+      "round": 1,
+      "stage": "slice",
+      "reason": "slice: shots must be unchanged frames from a ga shots run of the current build and runtime",
+      "at": "2026-12-17T07:24:18.034Z",
+      "elapsedMs": 950039
+    },
+    {
+      "round": 1,
+      "stage": "slice",
+      "reason": "slice: \"buildDigest\" must be the current build (sha256:d871859d4b8c6be3f9562b33a9f9474b4abd5a3cddff98602a0262dfc692338d, from ga build-id <dir>); a changed build is scored again",
+      "at": "2026-12-17T07:24:48.940Z",
+      "elapsedMs": 30906
+    },
+    {
+      "round": 1,
+      "stage": "slice",
+      "reason": "slice: \"buildDigest\" must be the current build (sha256:1ea1240837c1b9258a46e4cb4e54b584b4ab63b97e5a93b594ed8df6350f73f2, from ga build-id <dir>); a changed build is scored again",
+      "at": "2026-12-17T07:25:45.917Z",
+      "elapsedMs": 56977
+    },
+    {
+      "round": 1,
+      "stage": "slice",
+      "reason": "slice: shots must be unchanged frames from a ga shots run of the current build and runtime",
+      "at": "2026-12-17T07:26:14.326Z",
+      "elapsedMs": 28409
+    },
+    {
+      "round": 1,
+      "stage": "slice",
+      "reason": "Run and import an independent play experience on the current runtime and declared profile, then run ga verify <dir> --only experience.",
+      "at": "2026-12-17T07:28:23.741Z",
+      "elapsedMs": 129415
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "game": "snake",
+  "entry": "game/index.html"
+}

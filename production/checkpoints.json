@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "game": "snake",
+  "decisions": [
+    {
+      "stage": "target",
+      "source": "game/assets/gen/keyart.png",
+      "revision": "3a2bbabcb52bb54c345d8713c21780a1f2c0d22c11f20aa76b969966e8a9b51b",
+      "verdict": "approve",
+      "note": "通过（approve）：认可水墨符阵、朱砂鎏金与人面蛇身烛阴的主视觉与实机画面，一眼能看出要做什么。",
+      "at": "2026-12-17T07:08:26.809Z",
+      "buildDigest": "sha256:d24bb8054c86a7e7ac1af9e46fda060db4f528eb6b5aa37d02712d179c69e211",
+      "runtimeDigest": "9eda7627ab84d26f2acd8e423610eac2133ed4b719282284ec558880b67f4cec",
+      "artCapture": "qa/shots/art-8150d67a-2a9e-4df6-98f6-a8b44bcfe170/art.json",
+      "handoffCapture": "production/evidence/handoff-3a2bbabcb52bb54c345d8713c21780a1f2c0d22c11f20aa76b969966e8a9b51b/handoff.json",
+      "keyArt": {
+        "name": "target.png",
+        "label": "主视觉",
+        "role": "key-art",
+        "width": 1600,
+        "height": 900,
+        "format": "png",
+        "sha256": "2c48f3408ca8d26ddc5c94588db85e0be8c18b0294c8aafa33c4b2612c9aeaa4"
+      },
+      "views": [
+        {
+          "platform": "desktop",
+          "locale": "zh-CN",
+          "width": 1280,
+          "height": 800,
+          "dpr": 1,
+          "phase": "opening",
+          "path": "qa/shots/art-8150d67a-2a9e-4df6-98f6-a8b44bcfe170/desktop-zh-CN-opening.png",
+          "sha256": "16d4cb4e3820e4a250e941dc2520c9e90695c44a5fd486eb1e6f5bec08c48fcd"
+        },
+        {
+          "platform": "desktop",
+          "locale": "zh-CN",
+          "width": 1280,
+          "height": 800,
+          "dpr": 1,
+          "phase": "contact",
+          "path": "qa/shots/art-8150d67a-2a9e-4df6-98f6-a8b44bcfe170/desktop-zh-CN-contact.png",
+          "sha256": "4e7b6f78b0221c62136b3f761d603ab0010c2318bee0163dd83b64e435333169"
+        },
+        {
+          "platform": "desktop",
+          "locale": "en",
+          "width": 1280,
+          "height": 800,
+          "dpr": 1,
+          "phase": "opening",
+          "path": "qa/shots/art-8150d67a-2a9e-4df6-98f6-a8b44bcfe170/desktop-en-opening.png",
+          "sha256": "2dd29d31a5a8377abdb7100226e46cb74e0efe46a08441418e6044bb8220c52c"
+        },
+        {
+          "platform": "desktop",
+          "locale": "en",
+          "width": 1280,
+          "height": 800,
+          "dpr": 1,
+          "phase": "contact",
+          "path": "qa/shots/art-8150d67a-2a9e-4df6-98f6-a8b44bcfe170/desktop-en-contact.png",
+          "sha256": "e3a1b32415da6cf7952d1e09401428102e7f151cc3dfb9237b345b8a06fde9df"
+        }
+      ]
+    }
+  ]
+}

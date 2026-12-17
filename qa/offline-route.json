@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "seed": 1,
+  "start": [
+    {
+      "kind": "click",
+      "target": "[data-ga-ui=\"start\"]"
+    }
+  ],
+  "first": [
+    {
+      "kind": "click",
+      "target": "[data-ga-action=\"down\"]"
+    }
+  ],
+  "firstState": {
+    "source": "state",
+    "path": [
+      "dir"
+    ],
+    "equals": "down"
+  },
+  "finish": [
+    {
+      "kind": "click",
+      "target": "[data-ga-action=\"down\"]"
+    },
+    {
+      "kind": "click",
+      "target": "[data-ga-action=\"down\"]"
+    },
+    {
+      "kind": "click",
+      "target": "[data-ga-action=\"down\"]"
+    },
+    {
+      "kind": "click",
+      "target": "[data-ga-action=\"down\"]"
+    },
+    {
+      "kind": "click",
+      "target": "[data-ga-action=\"down\"]"
+    },
+    {
+      "kind": "click",
+      "target": "[data-ga-action=\"down\"]"
+    }
+  ],
+  "result": {
+    "target": "#result",
+    "text": "道行中断"
+  },
+  "restart": [
+    {
+      "kind": "click",
+      "target": "#retry"
+    }
+  ],
+  "afterRestart": [],
+  "restartFirst": [
+    {
+      "kind": "click",
+      "target": "[data-ga-action=\"down\"]"
+    }
+  ],
+  "locales": {
+    "en": {
+      "result": {
+        "target": "#result",
+        "text": "Your cultivation breaks"
+      }
+    }
+  }
+}
