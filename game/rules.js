@@ -6,7 +6,9 @@
   const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
   const OPP = { up: 'down', down: 'up', left: 'right', right: 'left' };
   const BEATS = ['qi', 'foundation', 'core', 'nascent', 'spirit'];
-  const TICKS = [480, 430, 390, 350, 320];
+  // Slower opening beat: the first decision is readable at human speed and an
+  // input arrives before the next auto step. Each realm still quickens the beat.
+  const TICKS = [2600, 2300, 2100, 1950, 1800];
   const MAX_TURNS = 840;
   const DEFAULT_TARGET = 18;
   const GROWTH = 1;

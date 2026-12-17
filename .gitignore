@@ -6,6 +6,12 @@ production/evidence/
 # classroom trial screenshots (keep student.html and receipt)
 qa/sessions/classroom-*/*.png
 
+# blind-review working packs and old imported review evidence are local-only
+qa/sessions/blind-pack-*/
+qa/blind/
+qa/experience/
+qa/play-experience.json
+
 # tool scratch
 .ga-tmp/
 node_modules/

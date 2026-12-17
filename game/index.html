@@ -11,10 +11,11 @@
   <canvas id="stage" aria-hidden="true"></canvas>
   <div id="hotspots" data-ga-feedback>
     <div id="dpad" role="group">
-      <button type="button" class="dbtn up" data-ga-action="up" data-ga-prompt="up" data-i18n-label="action.up"><span data-i18n="action.up"></span></button>
-      <button type="button" class="dbtn left" data-ga-action="left" data-i18n-label="action.left"><span data-i18n="action.left"></span></button>
-      <button type="button" class="dbtn right" data-ga-action="right" data-i18n-label="action.right"><span data-i18n="action.right"></span></button>
-      <button type="button" class="dbtn down" data-ga-action="down" data-i18n-label="action.down"><span data-i18n="action.down"></span></button>
+      <button type="button" class="dbtn up" data-ga-action="up" data-ga-prompt="up" data-i18n-label="action.up" aria-keyshortcuts="ArrowUp W"><span data-i18n="action.up"></span></button>
+      <button type="button" class="dbtn left" data-ga-action="left" data-i18n-label="action.left" aria-keyshortcuts="ArrowLeft A"><span data-i18n="action.left"></span></button>
+      <button type="button" class="dbtn tick" data-ga-action="tick" data-i18n-label="action.tickAria"><span data-i18n="action.tick"></span></button>
+      <button type="button" class="dbtn right" data-ga-action="right" data-i18n-label="action.right" aria-keyshortcuts="ArrowRight D"><span data-i18n="action.right"></span></button>
+      <button type="button" class="dbtn down" data-ga-action="down" data-i18n-label="action.down" aria-keyshortcuts="ArrowDown S"><span data-i18n="action.down"></span></button>
     </div>
   </div>
   <div id="banner" aria-live="polite"></div>
@@ -28,7 +29,7 @@
     <span class="lbl" data-i18n="hud.realm"></span>
     <strong id="realm-name" class="gold"></strong>
   </div>
-  <div class="hud-card meter-card" id="score-meter" data-ga-meter="score" data-ga-max="48">
+  <div class="hud-card meter-card" id="score-meter" data-ga-meter="score" data-ga-max="18">
     <span id="score-label"></span>
     <div class="bar"><i id="score-bar"></i></div>
   </div>

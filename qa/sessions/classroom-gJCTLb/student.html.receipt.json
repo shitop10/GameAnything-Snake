@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "game": "snake",
+  "gameVersion": "0.1.0",
+  "format": "html",
+  "buildDigest": "sha256:d7ade9f0946c82686a4c16e25bde02f8dac157d78ddddcb2b68f341677f34f53",
+  "sha256": "60d649da862822fa9bece5e689aabca4ea6c8dc8d076d9216e8b014532cd9031",
+  "bytes": 1478735,
+  "tested": [
+    {
+      "device": "Chromium 159.0.8154.6 · desktop (mouse) · 1280×800",
+      "locale": "zh-CN"
+    },
+    {
+      "device": "Chromium 159.0.8154.6 · desktop (mouse) · 1280×800",
+      "locale": "en"
+    }
+  ]
+}

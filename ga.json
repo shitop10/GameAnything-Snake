@@ -83,14 +83,14 @@
   "firstlook": {
     "en": {
       "about": "A serpent spirit on the Zhongshan rune board: orbs flip day and night, and the two kinds of gate blocks turn solid or misty.",
-      "goal": "Eat 48 spirit orbs to reach Spirit Transformation; a day orb opens day, a night orb opens night.",
+      "goal": "Eat 18 spirit orbs to reach Spirit Transformation; a day orb opens day, a night orb opens night.",
       "firstAction": "Click Up or press ArrowUp to steer toward the orbs and watch the gates.",
       "confirmed": "The serpent moved and the hour chip and gates answered.",
       "nextAction": "Choose the orb whose hour opens the gate ahead of you."
     },
     "zh-CN": {
       "about": "钟山符阵盘上的烛阴灵蛇：吃昼灵睁眼入昼，吃夜灵闭眼入夜，阳障与阴障随昼夜实虚翻转。",
-      "goal": "吞满 48 颗灵气登临化神：吞昼灵入昼，吞夜灵入夜。",
+      "goal": "吞满 18 颗灵气登临化神：吞昼灵入昼，吞夜灵入夜。",
       "firstAction": "点击「向上」或按方向键上转向灵珠，观察两扇门的变化。",
       "confirmed": "灵蛇已移动，时辰与门格随之响应。",
       "nextAction": "选择能让眼前那扇门虚化的灵珠。"

@@ -88,6 +88,34 @@
       "reason": "Run and import an independent play experience on the current runtime and declared profile, then run ga verify <dir> --only experience.",
       "at": "2026-12-17T07:28:23.741Z",
       "elapsedMs": 129415
+    },
+    {
+      "round": 1,
+      "stage": "slice",
+      "reason": "Experience opening: a purposeful move needs observed normal input and a change during play",
+      "at": "2026-12-17T09:07:34.139Z",
+      "elapsedMs": 5950398
+    },
+    {
+      "round": 1,
+      "stage": "slice",
+      "reason": "slice: \"buildDigest\" must be the current build (sha256:38990d3c39ac687d1fc9dcd72b455757b7f57b99b946e972ebbefabfb077ee90, from ga build-id <dir>); a changed build is scored again",
+      "at": "2026-12-17T09:23:49.297Z",
+      "elapsedMs": 975158
+    },
+    {
+      "round": 1,
+      "stage": "slice",
+      "reason": "slice: shots must be unchanged frames from a ga shots run of the current build and runtime",
+      "at": "2026-12-17T09:24:36.831Z",
+      "elapsedMs": 47534
+    },
+    {
+      "round": 1,
+      "stage": "slice",
+      "reason": "Run and import an independent play experience on the current runtime and declared profile, then run ga verify <dir> --only experience.",
+      "at": "2026-12-17T09:24:41.153Z",
+      "elapsedMs": 4322
     }
   ]
 }

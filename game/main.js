@@ -13,6 +13,7 @@
     ink: v('--ink-night'), cinnabar: v('--cinnabar'), gold: v('--gamboge-gold'), moon: v('--moon-white'),
     azurite: v('--azurite'), jade: v('--jade'), ochre: v('--ochre'), mist: v('--mist-purple')
   };
+  const FONT = v('--font-family') || 'serif';
   const hexToRgb = (hex) => {
     const h = hex.replace('#', '');
     const s = h.length === 3 ? h.split('').map((c) => c + c).join('') : h;
@@ -70,6 +71,7 @@
   const resultScore = document.getElementById('result-score');
   const bannerEl = document.getElementById('banner');
   const dirButtons = { up: document.querySelector('.dbtn.up'), down: document.querySelector('.dbtn.down'), left: document.querySelector('.dbtn.left'), right: document.querySelector('.dbtn.right') };
+  const tickButton = document.querySelector('.dbtn.tick');
 
   // Visual state
   let mix = 0;
@@ -84,6 +86,9 @@
   let fx = [];
   let bannerTimer = 0;
   let playerMoved = false;
+  let armed = false;
+  let prevRunState = 'ready';
+  let rejectTimer = 0;
   let best = 0;
   let bestSteps = 0;
   try { best = Number(localStorage.getItem('snake-best') || 0) || 0; bestSteps = Number(localStorage.getItem('snake-best-steps') || 0) || 0; } catch (e) { best = 0; bestSteps = 0; }
@@ -143,18 +148,30 @@
     document.documentElement.dataset.gaTurn = S.phase;
     bestEl.textContent = t('hud.best', { best });
     speedEl.textContent = t('hud.speed', { level: S.realm + 1 });
-    goalEl.textContent = t(playerMoved ? 'goal.next' : 'goal.start');
+    const playing = runState() === 'playing';
+    goalEl.textContent = t(playerMoved ? 'goal.next' : playing ? 'goal.await' : 'goal.start');
     if (playerMoved) dirButtons.up.removeAttribute('data-ga-prompt'); else dirButtons.up.setAttribute('data-ga-prompt', 'up');
-    confirmEl.textContent = S.lastAction ? t(`confirm.${S.lastAction}`) : t('hint.keys');
+    if (playing && !playerMoved) confirmEl.textContent = t('hint.awaitMove');
+    else confirmEl.textContent = S.lastAction ? t(`confirm.${S.lastAction}`) : t('hint.keys');
     muteBtn.setAttribute('aria-pressed', String(muted));
     muteBtn.textContent = t(muted ? 'action.soundOff' : 'action.soundOn');
     muteBtn.setAttribute('aria-label', t('action.mute'));
     langBtn.textContent = t('action.lang');
     canvas.setAttribute('aria-label', t('aria.board'));
+    const legalActs = K.api.legalActions();
     for (const id of Object.keys(dirButtons)) {
-      const legal = K.api.legalActions().some((a) => a.id === id);
-      dirButtons[id].hidden = !legal;
-      dirButtons[id].setAttribute('aria-label', t(`action.${id}`));
+      const legal = legalActs.some((a) => a.id === id);
+      dirButtons[id].hidden = false;
+      dirButtons[id].setAttribute('aria-disabled', String(!legal));
+      dirButtons[id].setAttribute('aria-label', legal ? t(`action.${id}`) : `${t(`action.${id}`)} — ${t('action.blockedReverse')}`);
+      dirButtons[id].classList.toggle('blocked', !legal);
+    }
+    if (tickButton) {
+      tickButton.hidden = false;
+      const legal = legalActs.some((a) => a.id === 'tick');
+      tickButton.setAttribute('aria-disabled', String(!legal));
+      tickButton.classList.toggle('blocked', !legal);
+      tickButton.setAttribute('aria-label', t('action.tickAria'));
     }
   }
 
@@ -220,6 +237,7 @@
       revision += 1;
       lastTickAt = playNow();
       lastStepAt = playNow();
+      armed = false;
       flipAt = -10000;
       realmAt = -10000;
       rejectAt = -10000;
@@ -279,14 +297,46 @@
   window.addEventListener('click', takeClock, true);
   window.addEventListener('keydown', takeClock, true);
 
+  function flashRejectHint() {
+    if (!confirmEl) return;
+    confirmEl.textContent = t('hint.reverse');
+    clearTimeout(rejectTimer);
+    rejectTimer = setTimeout(() => { rejectTimer = 0; updateHud(); }, 1000);
+  }
+
+  // P is an explicit pause/resume key. Registered in the capture phase before the
+  // flow kernel installs its own gate, so it works while the pause menu is open.
+  window.addEventListener('keydown', (e) => {
+    if (e.code !== 'KeyP' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    const st = runState();
+    if (st === 'playing') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      document.querySelector('[data-ga-ui="pause"]')?.click();
+    } else if (st === 'paused') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      document.querySelector('[data-ga-ui="resume"]')?.click();
+    }
+  }, true);
+
   window.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     ensureAudio();
     const dir = KEYMAP[e.code] || KEYMAP[e.key];
     if (dir) {
-      if (runState() === 'ready' || runState() === 'paused') return;
+      if (runState() !== 'playing') return;
       const legal = K.api.legalActions().some((a) => a.id === dir);
-      if (legal) { e.preventDefault(); playerMoved = true; K.api.step(dir); } else { e.preventDefault(); rejectAt = playNow(); }
+      if (legal) {
+        e.preventDefault();
+        playerMoved = true;
+        armed = true;
+        K.api.step(dir);
+      } else {
+        e.preventDefault();
+        rejectAt = playNow();
+        flashRejectHint();
+      }
     } else if (e.code === 'KeyM') {
       toggleMute();
     }
@@ -306,9 +356,16 @@
     const act = e.target.closest('[data-ga-action]');
     if (act) {
       ensureAudio();
-      if (runState() === 'ready' || runState() === 'paused') return;
+      if (runState() !== 'playing') return;
+      const id = act.dataset.gaAction;
+      if (!K.api.legalActions().some((a) => a.id === id)) {
+        rejectAt = playNow();
+        flashRejectHint();
+        return;
+      }
       playerMoved = true;
-      K.api.step(act.dataset.gaAction);
+      armed = true;
+      K.api.step(id);
       return;
     }
     if (e.target.closest('[data-ga-restart]')) {
@@ -323,7 +380,13 @@
     renderResult();
   });
   window.addEventListener('ga:run-state', () => {
-    if (runState() === 'playing') lastTickAt = playNow() + 700;
+    const next = runState();
+    if (next === 'playing') {
+      if (prevRunState === 'paused') lastTickAt = playNow();
+      else { armed = false; lastTickAt = playNow(); }
+    }
+    prevRunState = next;
+    updateHud();
   });
 
   // Drawing
@@ -478,6 +541,78 @@
       g.lineWidth = 1.5;
       g.beginPath(); g.moveTo(l.x - 11, l.y - 16); g.lineTo(l.x + 11, l.y - 16); g.stroke();
     }
+  }
+
+  // The current hour must answer one question at a glance: which seal can I pass?
+  // Draw the caption, the seal key and per-wall labels inside the world so they
+  // stay readable even when HUD overlays are hidden by review captures.
+  function drawGateHints(S) {
+    g.save();
+    g.textBaseline = 'middle';
+
+    // Seal key beside the board: solid blocks, misty passes.
+    const lx = 1348, ly = 284, lw = 232, lh = 226;
+    g.fillStyle = rgba(P.ink, 0.84);
+    roundedRect(g, lx, ly, lw, lh, 16);
+    g.fill();
+    g.lineWidth = 2;
+    g.strokeStyle = rgba(P.gold, 0.62);
+    roundedRect(g, lx, ly, lw, lh, 16);
+    g.stroke();
+    g.textAlign = 'center';
+    g.font = `700 24px ${FONT}`;
+    g.fillStyle = P.gold;
+    g.fillText(t(`gate.now.${S.phase}`), lx + lw / 2, ly + 30);
+    const seals = [
+      { kind: 'yang', color: P.cinnabar, solid: S.phase === 'day' },
+      { kind: 'yin', color: P.azurite, solid: S.phase === 'night' }
+    ];
+    seals.forEach((seal, index) => {
+      const y = ly + 76 + index * 72;
+      g.fillStyle = seal.solid ? seal.color : rgba(seal.color, 0.4);
+      roundedRect(g, lx + 20, y - 14, 26, 26, 7);
+      g.fill();
+      g.lineWidth = 2;
+      g.strokeStyle = rgba(P.gold, seal.solid ? 0.9 : 0.45);
+      roundedRect(g, lx + 20, y - 14, 26, 26, 7);
+      g.stroke();
+      g.textAlign = 'left';
+      g.font = `700 22px ${FONT}`;
+      g.fillStyle = P.moon;
+      g.fillText(t(`gate.${seal.kind}`), lx + 58, y - 1);
+      g.font = `600 20px ${FONT}`;
+      g.fillStyle = seal.solid ? mixRgb(seal.color, P.moon, 0.55) : mixRgb(seal.color, P.moon, 0.7);
+      g.fillText(t(seal.solid ? 'gate.solid' : 'gate.open'), lx + 20, y + 30);
+    });
+
+    // A compact label next to each visible gate group names its seal and state.
+    const columns = [...new Set(S.obstacles.map((o) => o.x))].sort((a, b) => a - b);
+    for (const col of columns) {
+      for (const kind of ['yang', 'yin']) {
+        const cells = S.obstacles.filter((o) => o.x === col && o.kind === kind);
+        if (!cells.length) continue;
+        const solid = kind === 'yang' ? S.phase === 'day' : S.phase === 'night';
+        const minY = Math.min(...cells.map((o) => o.y));
+        const maxY = Math.max(...cells.map((o) => o.y));
+        const cy = BOARD.y + ((minY + maxY + 1) / 2) * CELL;
+        const bw = 136, bh = 30;
+        const bx = col < COLS / 2 ? BOARD.x + (col + 1) * CELL + 8 : BOARD.x + col * CELL - 8 - bw;
+        const by = cy - bh / 2;
+        const base = kind === 'yang' ? P.cinnabar : P.azurite;
+        g.fillStyle = rgba(P.ink, 0.86);
+        roundedRect(g, bx, by, bw, bh, 15);
+        g.fill();
+        g.lineWidth = 1.6;
+        g.strokeStyle = rgba(solid ? base : P.gold, 0.92);
+        roundedRect(g, bx, by, bw, bh, 15);
+        g.stroke();
+        g.textAlign = 'center';
+        g.font = `700 19px ${FONT}`;
+        g.fillStyle = mixRgb(base, P.moon, solid ? 0.5 : 0.62);
+        g.fillText(t(`gate.${kind}${solid ? 'Solid' : 'Open'}`), bx + bw / 2, by + bh / 2 + 1);
+      }
+    }
+    g.restore();
   }
 
   function drawObstacles(S, now) {
@@ -814,6 +949,7 @@
     g.scale(cam.s, cam.s);
     drawBackdrop(S, now);
     drawBoard(S, now);
+    drawGateHints(S);
     drawObstacles(S, now);
     drawFoods(S, now);
     drawSnake(S, now);
@@ -832,7 +968,7 @@
     if (S) {
       const state = runState();
       const auto = !FAST && !externalClock;
-      if (auto && state === 'playing' && !document.hidden && K.api.status() === 'playing' &&
+      if (auto && armed && state === 'playing' && !document.hidden && K.api.status() === 'playing' &&
           now - lastTickAt >= K.def.tickMs(S)) {
         lastTickAt = now;
         K.api.step('tick');
